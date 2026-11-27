@@ -22,3 +22,88 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+# Generated .gitignore file for: Python, Java, Spring, VSCode, IntelliJ, Vim, JetBrains, Linux, Windows, macOS, Maven, Pip, Kubernetes, Docker
+# Created with FOSSA's DevOps Tools
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+venv/
+env/
+.env
+*.so
+
+# Java
+*.class
+*.jar
+*.war
+*.ear
+*.logs
+.mtj.tmp/
+hs_err_pid*
+target/
+build/
+
+# Spring
+# Add Spring-specific ignores here
+
+# VSCode
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# IntelliJ
+# Add IntelliJ-specific ignores here
+
+# Vim
+# Add Vim-specific ignores here
+
+# JetBrains
+# Add JetBrains-specific ignores here
+
+# Linux
+# Add Linux-specific ignores here
+
+# Windows
+# Add Windows-specific ignores here
+
+# macOS
+# Add macOS-specific ignores here
+
+# Maven
+# Add Maven-specific ignores here
+
+# Pip
+# Add Pip-specific ignores here
+
+# Kubernetes
+# Add Kubernetes-specific ignores here
+
+# Docker
+docker-compose.override.yml
+Dockerfile.override
+.dockerignore
+
+# Common
+.DS_Store
+Thumbs.db
+*.log
+*.bak
+*.tmp
+*.swp
+*~
+
+# IDE and editor generated files
+.idea/
+*.sublime-*
+
+# Local environment files
+.env
+.env.local
+.env.*.local
