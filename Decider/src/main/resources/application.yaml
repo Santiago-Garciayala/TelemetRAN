@@ -1,3 +1,5 @@
 spring:
   application:
     name: decider
+  config:
+    import: classpath:decider-properties.yaml
