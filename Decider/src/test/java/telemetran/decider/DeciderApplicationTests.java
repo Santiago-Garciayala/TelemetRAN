@@ -1,10 +1,10 @@
-package sgg.telemetran.telemetry.consumer;
+package telemetran.decider;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class ApplicationTests {
+class DeciderApplicationTests {
 
 	@Test
 	void contextLoads() {
