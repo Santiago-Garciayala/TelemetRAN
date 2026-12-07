@@ -63,8 +63,6 @@ OUTPUT_COLUMNS = [
     "ran_sla_violation",
     "ran_control_epoch",
     # Kubernetes pod & service telemetry (RCAEval RE1-OB)
-    "k8s_service",
-    "k8s_scenario_id",
     "k8s_pod_cpu_pct",
     "k8s_cluster_cpu_total",
     "k8s_pod_memory_bytes",
@@ -263,8 +261,6 @@ def _load_rcaeval_buckets(path: Path) -> dict[str, list[dict[str, Any]]]:
 
             parsed.append(
                 {
-                    "k8s_service": target_svc,
-                    "k8s_scenario_id": scenario,
                     "k8s_pod_cpu_pct": svc_cpu,
                     "k8s_cluster_cpu_total": cluster_cpu,
                     "k8s_pod_memory_bytes": svc_mem,
@@ -769,8 +765,6 @@ def main(argv: list[str] | None = None) -> int:
                 "ran_fault_type": ran["ran_fault_type"],
                 "ran_sla_violation": ran["ran_sla_violation"],
                 "ran_control_epoch": ran["ran_control_epoch"],
-                "k8s_service": rca["k8s_service"],
-                "k8s_scenario_id": rca["k8s_scenario_id"],
                 "k8s_pod_cpu_pct": rca["k8s_pod_cpu_pct"],
                 "k8s_cluster_cpu_total": rca["k8s_cluster_cpu_total"],
                 "k8s_pod_memory_bytes": rca["k8s_pod_memory_bytes"],

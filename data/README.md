@@ -1,6 +1,6 @@
 # TelemetRAN Combined Telemetry Dataset
 
-[`combined_dataset.csv`](./combined_dataset.csv) is a **10,000-row × 47-column** composite telemetry dataset combining O-RAN radio/slice KPIs, Kubernetes pod/service metrics, cluster CPU usage, and NFV/Kubernetes scheduling energy measurements for prototyping the TelemetRAN Telemetry API and optimization decider.
+[`combined_dataset.csv`](./combined_dataset.csv) is a **10,000-row × 45-column** composite telemetry dataset combining O-RAN radio/slice KPIs, Kubernetes pod/service metrics, cluster CPU usage, and NFV/Kubernetes scheduling energy measurements for prototyping the TelemetRAN Telemetry API and optimization decider.
 
 ![Combined Telemetry Dataset Regime Summary](../figures/combined_dataset_summary.png)
 
