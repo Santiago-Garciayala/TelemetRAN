@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS telemetry (
     time TIMESTAMPTZ NOT NULL,
     snapshot_id UUID NOT NULL,
     node_id TEXT NOT NULL,
-    verdict_id UUID REFERENCES decisions (id),
+    decision_id UUID REFERENCES decisions (id),
     alignment_regime TEXT,
     combined_fault_active BOOLEAN,
     ran_scenario_id TEXT,
