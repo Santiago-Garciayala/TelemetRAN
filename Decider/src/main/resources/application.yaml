@@ -1,5 +1,24 @@
+server:
+  servlet:
+    context-path: /decider
 spring:
   application:
     name: decider
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${POSTGRES_DB:telemetran}
+    username: ${POSTGRES_USER:postgres}
+    password: ${POSTGRES_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    open-in-view: false
   config:
-    import: classpath:decider-properties.yaml
+    import:
+      - classpath:decider-properties.yaml
+      - optional:file:.env[.properties]
+logging:
+  level.org.hibernate.SQL: debug

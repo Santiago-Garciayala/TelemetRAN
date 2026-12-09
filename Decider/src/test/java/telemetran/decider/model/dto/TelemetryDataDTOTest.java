@@ -1,6 +1,10 @@
 package telemetran.decider.model.dto;
 
+import jakarta.validation.ConstraintViolation;
+import jakarta.validation.Validation;
+import jakarta.validation.Validator;
 import org.junit.jupiter.api.Test;
+import telemetran.decider.model.TelemetryData;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -172,5 +176,35 @@ class TelemetryDataDTOTest {
         assertThat(modified).isNotEqualTo(dto1);
         assertThat(dto1.getNodeId()).isEqualTo("node-ran-01");
         assertThat(modified.getNodeId()).isEqualTo("node-ran-02");
+    }
+
+    @Test
+    void toEntity_mapsAllFieldsAndLeavesDecisionNull() {
+        TelemetryDataDTO dto = buildSampleDTO();
+
+        TelemetryData entity = dto.toEntity();
+
+        assertThat(entity.getDecision()).isNull();
+        assertThat(entity.toDTO()).isEqualTo(dto.withDecisionId(null));
+    }
+
+    @Test
+    void validation_passesWhenRequiredKeysArePresentAndFailsWhenMissingOrBlank() {
+        try (var factory = Validation.buildDefaultValidatorFactory()) {
+            Validator validator = factory.getValidator();
+
+            assertThat(validator.validate(buildSampleDTO())).isEmpty();
+
+            TelemetryDataDTO invalid = TelemetryDataDTO.builder()
+                    .time(null)
+                    .snapshotId(null)
+                    .nodeId("   ")
+                    .build();
+
+            Set<ConstraintViolation<TelemetryDataDTO>> violations = validator.validate(invalid);
+            assertThat(violations)
+                    .extracting(v -> v.getPropertyPath().toString())
+                    .containsExactlyInAnyOrder("time", "snapshotId", "nodeId");
+        }
     }
 }

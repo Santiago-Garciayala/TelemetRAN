@@ -7,10 +7,15 @@ import jakarta.persistence.Id;
 import jakarta.persistence.IdClass;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
+import jakarta.persistence.PostLoad;
+import jakarta.persistence.PostPersist;
 import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 import lombok.*;
 import org.hibernate.proxy.HibernateProxy;
 import org.hibernate.proxy.LazyInitializer;
+import org.jspecify.annotations.Nullable;
+import org.springframework.data.domain.Persistable;
 import telemetran.decider.model.dto.TelemetryDataDTO;
 
 import java.time.Instant;
@@ -26,7 +31,7 @@ import java.util.UUID;
 @Builder
 @With
 @ToString
-public class TelemetryData {
+public class TelemetryData implements Persistable<TelemetryDataId> {
 
     @Id
     @Column(name = "time", nullable = false)
@@ -178,6 +183,14 @@ public class TelemetryData {
     @Column(name = "joules_per_1000_requests")
     private Double joulesPer1000Requests;
 
+    @Transient
+    @Builder.Default
+    @Getter(AccessLevel.NONE)
+    @Setter(AccessLevel.NONE)
+    @With(AccessLevel.NONE)
+    @ToString.Exclude
+    private boolean isNew = true;
+
     public TelemetryDataDTO toDTO() {
         // Get ID of Decision without loading it
         LazyInitializer lazyInitializer = HibernateProxy.extractLazyInitializer(this.decision);
@@ -234,5 +247,25 @@ public class TelemetryData {
                 .joulesPerMbit(this.joulesPerMbit)
                 .joulesPer1000Requests(this.joulesPer1000Requests)
                 .build();
+    }
+
+    @Override
+    public @Nullable TelemetryDataId getId() {
+        return TelemetryDataId.builder()
+                .time(this.time)
+                .nodeId(this.nodeId)
+                .snapshotId(this.snapshotId)
+                .build();
+    }
+
+    @Override
+    public boolean isNew() {
+        return this.isNew;
+    }
+
+    @PostLoad
+    @PostPersist
+    void markNotNew() {
+        this.isNew = false;
     }
 }

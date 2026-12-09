@@ -56,7 +56,9 @@ CREATE TABLE IF NOT EXISTS telemetry (
     throughput_mbps_per_cpu_core DOUBLE PRECISION,
     requests_per_cpu_core DOUBLE PRECISION,
     joules_per_mbit DOUBLE PRECISION,
-    joules_per_1000_requests DOUBLE PRECISION
+    joules_per_1000_requests DOUBLE PRECISION,
+    PRIMARY KEY (time, snapshot_id, node_id),
+    UNIQUE (time, decision_id)
 );
 
 SELECT create_hypertable('telemetry', by_range('time'), if_not_exists => TRUE);

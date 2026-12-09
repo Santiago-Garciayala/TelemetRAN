@@ -243,4 +243,19 @@ class TelemetryDataTest {
         assertThat(joinColumn).isNotNull();
         assertThat(joinColumn.name()).isEqualTo("decision_id");
     }
+
+    @Test
+    void isNew_defaultsToTrueAndFlipsToFalseAfterLifecycleCallback() {
+        TelemetryData entity = buildFullyPopulatedTelemetryData(null);
+
+        assertThat(entity.isNew()).isTrue();
+        assertThat(entity.getId()).isEqualTo(
+                new TelemetryDataId(entity.getTime(), entity.getSnapshotId(), entity.getNodeId())
+        );
+
+        entity.markNotNew();
+
+        assertThat(entity.isNew()).isFalse();
+        assertThat(entity.withNodeId("node-ran-02").isNew()).isFalse();
+    }
 }
