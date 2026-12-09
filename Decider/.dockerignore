@@ -1,0 +1,7 @@
+target/
+.env
+.idea/
+db/
+scripts/
+compose.yaml
+.sdkmanrc

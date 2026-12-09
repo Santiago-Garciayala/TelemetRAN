@@ -89,7 +89,6 @@ build/
 # Docker
 docker-compose.override.yml
 Dockerfile.override
-.dockerignore
 
 # Common
 .DS_Store
